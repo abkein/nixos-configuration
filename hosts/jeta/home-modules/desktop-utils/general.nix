@@ -11,6 +11,7 @@
     ydotool
     wl-clipboard
     wev
+    wayprompt
 
     xdg-utils
     xdg-user-dirs
@@ -23,10 +24,6 @@
     swayimg = {
       enable = true;
       # settings = {}; # https://github.com/artemsen/swayimg/blob/master/extra/swayimgrc
-    };
-    wayprompt = {
-      enable = true;
-      # settings = {}; # `man 5 wayprompt`
     };
   };
 }
