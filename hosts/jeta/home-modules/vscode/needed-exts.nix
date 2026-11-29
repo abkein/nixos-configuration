@@ -22,7 +22,7 @@ pkgs: {
     # "davidanson.vscode-markdownlint"
     # "mpmischitelli.gtk-css" # waybar
     "timonwong.shellcheck"
-    "mkhl.shfmt"
+    # "mkhl.shfmt"
     "tombi-toml.tombi"
     "redhat.vscode-yaml"
     "rvben.rumdl"

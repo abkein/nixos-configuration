@@ -4,9 +4,9 @@
     disableVersionCheck = true;
     executablePath = "${pkgs.shellcheck}/bin/shellcheck";
     customArgs = [
-      "--format=checkstyle"
       "--extended-analysis=true"
-      "--check-sourced"
+      "--enable=all"
+      "--external-sources"
     ];
     run = "onSave";
     enableQuickFix = true;
