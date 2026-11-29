@@ -4,7 +4,6 @@
   pkgs,
   mylib,
   cfg,
-  ipkgs,
   ...
 }@args:
 let
@@ -464,18 +463,19 @@ mylib.flattenAttrsDot' (
 
     nix = {
       enableLanguageServer = true;
-      serverPath = "${pkgs.nixd}/bin/nixd"; # or "nil"
+      # serverPath = "${pkgs.nixd}/bin/nixd"; # or "nil"
+      serverPath = "${pkgs.nil}/bin/nil"; # or "nil"
       # formatterPath = "${pkgs.nixfmt}/bin/nixfmt --strict --verify";  # VSCode says it should be a enum value. Nevertheless, it's not used if `enableLanguageServer = true`
       serverSettings = mylib.flattenAttrsDot'.literal {
         # check https://github.com/oxalica/nil/blob/main/docs/configuration.md for all options available
         nil = {
-          diagnostics = {
-            # ignored = [
-            #   # "unused_binding"
-            #   # "unused_with"
-            # ];
-            excludedFiles = [ ]; # Globs are not supported
-          };
+          # diagnostics = {
+          #   # ignored = [
+          #   #   # "unused_binding"
+          #   #   # "unused_with"
+          #   # ];
+          #   excludedFiles = [ ]; # Globs are not supported
+          # };
           formatting = {
             command = [
               "${pkgs.nixfmt}/bin/nixfmt"
@@ -506,7 +506,7 @@ mylib.flattenAttrsDot' (
               #
               # Type: null | string
               # Example: "nixos"
-              nixpkgsInputName = "nixpkgs";
+              nixpkgsInputName = null; # "nixpkgs";
             };
           };
         };
