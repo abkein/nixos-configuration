@@ -316,11 +316,6 @@ mylib.flattenAttrsDot' (
       startupPrompt = "once";
     };
 
-    githubPullRequests = {
-      createOnPublishBranch = "never";
-      commentExpandState = "collapseAll";
-    };
-
     debug = {
       onTaskErrors = "abort";
       # console = {
@@ -334,11 +329,26 @@ mylib.flattenAttrsDot' (
       restart.automatic = true;
     };
 
+    githubPullRequests = {
+      createOnPublishBranch = "never";
+      commentExpandState = "collapseAll";
+      defaultCreateOption = "createDraft";
+      notifications = "pullRequests";
+    };
+
+    githubRepositories = {
+      # autoFetch.enabled = true;
+      autoFetch.interval = 600;
+    };
+
     git = {
+      path = "${lib.getExe config.programs.git.package}";
+      followTagsWhenSync = true;
       allowForcePush = true;
       allowNoVerifyCommit = true;
       blame.editorDecoration.enabled = true;
-      autofetch = false;
+      # autofetch = true;
+      autofetchPeriod = 600;
       detectWorktrees = true;
       fetchOnPull = true;
       enableCommitSigning = true;
