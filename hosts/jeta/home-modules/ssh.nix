@@ -30,6 +30,53 @@ let
 
     exec ${pkgs.netcat}/bin/nc "$@" "$host" "$port"
   '';
+  ssh-notify = pkgs.writeShellScript "ssh-notify.sh" ''
+    set -euo pipefail
+
+    remote_username=$1
+    hostname_cli=$2
+    port=$3
+    hostname=$4
+    alias=$5
+
+    home=${config.home.homeDirectory}
+    declare -a ignore_patterns=()
+    declare -i idx
+    if [[ -r "$home/.ssh/notify-ignore" ]]; then
+      readarray -t ignore_patterns < "$home/.ssh/notify-ignore"
+      for (( idx=0 ; idx<''${#ignore_patterns[@]} ; idx++ )) ; do
+        pattern=''${ignore_patterns[idx]%%#*}
+        pattern=''${pattern[idx]%%+([[:blank:]])}
+        pattern=''${pattern[idx]##+([[:blank:]])}
+        ignore_patterns[$idx]="$pattern"
+      done
+    fi
+
+    declare -a progs=()
+    declare -i pid=$$
+    while (($pid > 1)); do
+      cmd=$(${pkgs.coreutils}/bin/tr '\0' ' ' < "/proc/$pid/cmdline")
+      for pattern in "''${ignore_patterns[@]}"; do
+        [[ $pid =~ $pattern ]]  && { echo 'ignoring by pid'; exit 0; }
+        [[ $cmd =~ $pattern ]] && { echo 'ignoring by cmd'; exit 0; }
+      done
+      prog=$(${pkgs.gawk}/bin/awk '{print $1}' <<< "$cmd")
+      progs+=("$pid: ''${prog##*/}")
+      pid=$(${pkgs.gawk}/bin/awk '{print $4}' < "/proc/$pid/stat")
+    done
+
+    str="─''${progs[-1]}\n"
+    indent="  └─"
+    for (( idx=''${#progs[@]}-2 ; idx>0 ; idx-- )) ; do
+      str="$str$indent''${progs[idx]}\n"
+      indent="  $indent"
+    done
+
+    ${pkgs.libnotify}/bin/notify-send \
+      -a SSH \
+      "New session" \
+      "$remote_username@$hostname_cli:$port\\nHostname: $hostname\\nAlias: $alias\\n$str"
+  '';
   mkProxyCommand =
     args:
     lib.escapeShellArgs (
@@ -67,6 +114,7 @@ in
 {
   systemd.user.tmpfiles.rules = [
     "d ${config.home.homeDirectory}/.ssh 0700 ${config.home.username} users - -"
+    "r ${config.home.homeDirectory}/.ssh/notify-ignore - - - - -"
   ];
   services.ssh-agent.enable = true;
   programs.ssh = {
@@ -84,13 +132,13 @@ in
         EnableSSHKeysign = "yes";
         HashKnownHosts = "no";
         LocalCommand = lib.escapeShellArgs [
-          "${pkgs.libnotify}/bin/notify-send"
-          "-a"
-          "SSH"
-          "New session"
-          "%r@%n:%p\\nHostname: %h\\nAlias: %k"
+          "${ssh-notify}"
+          "%r"
+          "%n"
+          "%p"
+          "%h"
+          "%k"
         ];
-        #  "${pkgs.libnotify}/bin/notify-send -a SSH 'New session' '%r@%n:%p\\nHostname: %h\\nAlias: %k'";
         PermitLocalCommand = "yes";
         ProxyCommand = genericProxyCommand;
         ServerAliveCountMax = 3;
@@ -98,7 +146,7 @@ in
         StrictHostKeyChecking = "accept-new";
         UpdateHostKeys = "yes";
         UserKnownHostsFile = "${config.home.homeDirectory}/.ssh/known_hosts";
-        VisualHostKey = "yes";
+        # VisualHostKey = "yes";
       };
       fisher = with ssh-creds.fisher; {
         header = "Host fisher ${host}";
