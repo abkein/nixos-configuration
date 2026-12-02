@@ -8,7 +8,14 @@
 }:
 {
   i18n = {
-    defaultLocale = "en_US.UTF-8";
+    defaultLocale = "en_GB.UTF-8";
+    extraLocaleSettings = {
+      LC_MONETARY = "en_US.UTF-8";
+    };
+    extraLocales = [
+      "en_US.UTF-8/UTF-8"
+      "ru_RU.UTF-8/UTF-8"
+    ];
   };
 
   programs = {
