@@ -118,6 +118,24 @@ in
 
   home = {
     stateVersion = "24.11";
+    language =
+      let
+        loc = "en_GB.UTF-8";
+      in
+      {
+        address = loc;
+        base = loc;
+        collate = loc;
+        ctype = loc;
+        measurement = loc;
+        messages = loc;
+        monetary = "en_US.UTF-8";
+        name = loc;
+        numeric = loc;
+        paper = loc;
+        telephone = loc;
+        time = loc;
+      };
     packages = [
       # wrappedChatGPT
     ]
