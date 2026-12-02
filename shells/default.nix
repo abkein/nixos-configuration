@@ -85,11 +85,14 @@ in
       root = "/home/kein/Projects/" + repoName;
       cmakeSourceDirectory = root;
 
-      shellArgs.packages = with shellPkgs; [
+      shellArgs.packages = [
+        finalContext.llvm.openmp
+      ]
+      ++ (with shellPkgs; [
         mpi
         adios2
-        finalContext.llvm.openmp
-      ];
+        nlohmann_json
+      ]);
 
       cppcheckSuppressions = [
         "missingIncludeSystem"

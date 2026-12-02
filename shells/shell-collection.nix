@@ -178,6 +178,7 @@ rec {
           "--suppressions-list=${cppcheckSupprPlainLoc}"
           "--enable=all"
         ];
+        "c-cpp-flylint.flawfinder.enable" = false;
 
         "c-cpp-linter.clangTidy.path" = clang-tidy-bin;
         "c-cpp-linter.compiler.path" = "${llvm.clang}/bin/clang++";
