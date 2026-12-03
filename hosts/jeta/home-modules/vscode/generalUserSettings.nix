@@ -142,7 +142,7 @@ mylib.flattenAttrsDot' (
       layoutControl.enabled = false;
       secondarySideBar.defaultVisibility = "hidden";
       editor = {
-        markdownDefaultEditorInAgentsWindow = true;
+        markdownDefaultEditorInAgentsWindow = "on";
         enablePreview = false;
         useModal = "off";
         wrapTabs = true;
