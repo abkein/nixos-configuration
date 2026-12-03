@@ -18,24 +18,24 @@ let
     '';
   };
   # chatgptWithRuntime = ipkgs.chatgpt.override { withPrimaryRuntime = true; };
-  # wrappedChatGPT = pkgs.symlinkJoin {
-  #   name = "chatgpt-${ipkgs.chatgpt.version}";
-  #   paths = [ ipkgs.chatgpt ];
-  #   nativeBuildInputs = [ pkgs.makeWrapper ];
-  #   postBuild = ''
-  #     wrapProgram $out/bin/chatgpt \
-  #       --set all_proxy socks5h://127.0.0.1:1080 \
-  #       --set CODEX_MCP_NODE_PATH ${pkgs.nodejs}/bin/node \
-  #       --set RUST_LOG DEBUG \
-  #       --prefix PATH:${
-  #         lib.makeBinPath [
-  #           pkgs.nodejs
-  #           pkgs.bubblewrap
-  #         ]
-  #       }
-  #   '';
-  #   inherit (ipkgs.chatgpt) meta passthru;
-  # };
+  wrappedChatGPT = pkgs.symlinkJoin {
+    name = "chatgpt-${ipkgs.chatgpt.version}";
+    paths = [ ipkgs.chatgpt ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/chatgpt \
+        --set all_proxy socks5h://127.0.0.1:1080 \
+        --set CODEX_MCP_NODE_PATH ${pkgs.nodejs}/bin/node \
+        --set RUST_LOG DEBUG \
+        --prefix PATH:${
+          lib.makeBinPath [
+            pkgs.nodejs
+            pkgs.bubblewrap
+          ]
+        }
+    '';
+    inherit (ipkgs.chatgpt) meta passthru;
+  };
   wrappedCodex =
     let
       codex = ipkgs.codex;
@@ -137,7 +137,7 @@ in
         time = loc;
       };
     packages = [
-      # wrappedChatGPT
+      wrappedChatGPT
     ]
     # ++ (with ipkgs; [
     #   # ayugram-desktop
