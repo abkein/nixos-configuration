@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "russia-v2ray-geosite";
-  version = "202611081040";
+  version = "202612031155";
 
   src = fetchurl {
     url = "https://github.com/runetfreedom/russia-v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
-    hash = "sha256-bjusMjehIHzZjPsLBlDzr9z4oNwYSk43cMKEH0DvO1w=";
+    hash = "sha256-Dx8zSKUeVnUIqpKPQ4VUxZbafmr2GRtQWCmXgXNAujE=";
   };
 
   dontUnpack = true;
