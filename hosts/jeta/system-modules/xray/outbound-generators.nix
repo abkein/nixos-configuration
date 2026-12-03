@@ -95,6 +95,7 @@
         outbound:
         ((builtins.match "^proxy-.{8}$" outbound.tag) == null)
         && ((builtins.match "^ir-.*$" outbound.settings.address) == null)
+        && ((builtins.match "^ru-.*$" outbound.settings.address) == null)
       ) fixed;
       unique = lib.attrValues (
         lib.listToAttrs (
