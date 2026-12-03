@@ -255,8 +255,12 @@
       };
     };
 
-    services = {
-      nix-daemon.environment =
+    services.nix-daemon = {
+      serviceConfig = {
+        MemoryHigh = "16G";
+        MemoryMax = "20G";
+      };
+      environment =
         let
           proxy = "socks5h://127.0.0.1:1081";
           no_proxy = "127.0.0.1,localhost,::1";
