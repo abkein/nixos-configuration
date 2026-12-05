@@ -159,6 +159,7 @@ in
       xdot
       graphviz
       rom
+      mdref
 
       qpwgraph
 

@@ -103,4 +103,6 @@ final: prev:
   #       libepoxy
   #     ]);
   # });
+
+  mdref = final.callPackage ./mdref.nix {};
 }

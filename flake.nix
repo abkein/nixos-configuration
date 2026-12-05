@@ -362,6 +362,7 @@
             jsonc-parser
             crossrefapi
             lammps-logfile
+            mdref
             ;
           # my-mathematica = import ./pkgs/my-mathematica.nix { inherit pkgs; };
         }
