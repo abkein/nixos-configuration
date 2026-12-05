@@ -12,7 +12,7 @@
     enableQuickFix = true;
     # markdownDiagnostics = true;
     runtime = "native";
-    # useWorkspaceRootAsCwd = true;
+    useWorkspaceRootAsCwd = true;
     # maxConcurrentRuns = 5;
     # logLevel="info";
   };
