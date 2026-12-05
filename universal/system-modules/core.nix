@@ -169,18 +169,21 @@
       automatic = true;
       dates = "weekly";
     };
-    gc = {
-      automatic = true;
-      dates = "weekly";
-    };
     settings = {
       auto-allocate-uids = true;
       netrc-file = config.age.secrets."nix-netrc".path;
       use-xdg-base-directories = true;
       # pure-eval = true;  # breaks certain nix-related programs, that use e.g. nix-env -f <nixpkgs> --nix-path nixpkgs=/path/to/worktree ...
-      # fallback = true;
-      builders-use-substitutes = true;
-      always-allow-substitutes = true;
+
+      # fallback = true; # build locally if fetch failed
+      builders-use-substitutes = true; # allow remote builders use their own substitutes
+      # always-allow-substitutes = true; # ignore `allowSubstitutes = false;` in ca-derivations
+      # keep-build-log = true; # default
+      # keep-derivations = true; # default # keep inputs
+      # keep-failed = false; # default # keep builder tmp dirs
+      keep-going = true; # keep buildiing until there's anything to
+      keep-outputs = true; # default # keeps outputs, but also downloaded tarballs... testing
+
       # http2 = false;
       connect-timeout = 5;
       download-attempts = 2;
