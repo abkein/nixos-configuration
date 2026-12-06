@@ -74,7 +74,6 @@ pkgs: {
     "hars.cppsnippets"
     "jeff-hykin.better-cpp-syntax"
     "ms-vscode.cpptools-themes"
-    "tomoki1207.pdf"
     "jbenden.c-cpp-flylint"
     "llvm-vs-code-extensions.vscode-clangd"
     # "mine.cpplint"

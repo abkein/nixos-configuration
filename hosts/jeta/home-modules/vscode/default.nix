@@ -67,7 +67,7 @@ in
         extensions = builtins.concatLists (builtins.attrValues needed_extensions);
       };
       nix = {
-        # extensions = needed_extensions.dev;
+        extensions = [ "tomoki1207.pdf" ];
       };
       LaTeX = with needed_extensions; {
         extensions = LaTeX; # ++ python;
@@ -78,7 +78,7 @@ in
         userSettings = import ./pythonSettings.nix args;
       };
       cpp = with needed_extensions; {
-        extensions = cpp;
+        extensions = cpp ++ [ "tomoki1207.pdf" ];
         userSettings = import ./cppSettings.nix args;
       };
       ts = with needed_extensions; {

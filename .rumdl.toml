@@ -141,7 +141,7 @@
 
 [MD082]  # no-empty-sections
   level                 = 1
-  allow-parent-headings = false
+  allow-parent-headings = true
   severity              = "warning"
 
 [MD084]  # invisible-characters

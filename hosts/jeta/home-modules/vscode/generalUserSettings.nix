@@ -136,9 +136,9 @@ mylib.flattenAttrsDot' (
       colorTheme = "Dark Modern"; # stylix
       preferredDarkColorTheme = "Dark Modern";
       reduceMotion = "off";
-      # editorAssociations = mylib.flattenAttrsDot'.literal {
-      #   "*.pdf" = "pdf.preview";
-      # };
+      editorAssociations = mylib.flattenAttrsDot'.literal {
+        "*.pdf" = "pdf.preview";
+      };
       layoutControl.enabled = false;
       secondarySideBar.defaultVisibility = "hidden";
       editor = {
