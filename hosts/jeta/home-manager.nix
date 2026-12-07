@@ -160,6 +160,7 @@ in
       graphviz
       rom
       mdref
+      pandoc
 
       qpwgraph
 
@@ -230,6 +231,7 @@ in
           matplotlib
 
           plotext
+          pypandoc
         ]
       ))
     ]);
