@@ -26,7 +26,7 @@ pkgs: {
     "tombi-toml.tombi"
     "redhat.vscode-yaml"
     "rvben.rumdl"
-
+    "repreng.csv"
     "ms-vscode.hexeditor"
     "github.vscode-pull-request-github"
     "github.vscode-github-actions"
