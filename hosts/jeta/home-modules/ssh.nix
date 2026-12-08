@@ -157,13 +157,18 @@ in
       yun = with ssh-creds.yun; {
         header = "Host yun ${host}";
         HostName = host;
-        User = user;
+        User = "kein";
       };
       yun6 = with ssh-creds.yun6; {
         header = "Host yun6 ${host}";
         HostName = host;
-        User = user;
+        User = "kein";
         AddressFamily = "inet6";
+      };
+      topc = {
+        header = "Host topc topc.lan";
+        HostName = "192.168.0.100";
+        User = "kein";
       };
       github = {
         header = "Host github github.com";
