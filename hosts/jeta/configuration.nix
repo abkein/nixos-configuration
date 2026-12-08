@@ -33,6 +33,11 @@
         owner = cfg.username;
         mode = "0400";
       };
+      "store-key" = {
+        file = ../../${cfg.secrets}/store-key;
+        # owner = cfg.username;
+        mode = "0400";
+      };
       "dnscrypt-web" = {
         file = ../../${cfg.secrets}/dnscrypt.web.age;
         mode = "0400";
@@ -101,21 +106,6 @@
   # };
 
   services = {
-    samba = {
-      enable = true;
-      openFirewall = true;
-      settings = {
-        global = {
-          "map to guest" = "Bad User";
-        };
-        public = {
-          path = "/mnt/sms/";
-          browseable = "yes";
-          "read only" = "yes";
-          "guest ok" = "yes";
-        };
-      };
-    };
     udisks2.enable = true;
     # FNIRSI FNB-58
     udev.extraRules = ''

@@ -53,4 +53,12 @@ in
     ];
     armor = true;
   };
+  "encrypted/store-key" = {
+    publicKeys = [
+      kein
+      home
+      jeta
+    ];
+    armor = true;
+  };
 }
