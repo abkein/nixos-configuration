@@ -128,6 +128,7 @@
         unzip
         procs
         procfd
+        parted
         lsof
 
         sysstat
