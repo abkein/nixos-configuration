@@ -11,27 +11,19 @@ final: prev:
   python3Packages = prev.python3Packages.overrideScope (
     pySelf: pySuper: {
       # solo1-cli = pySelf.callPackage "${solo1-cli}/solo.nix" { };
-
       keepassxc-proxy-client = pySelf.callPackage ./keepassxc-proxy-client.nix { };
       jsonc-parser = pySelf.callPackage ./jsonc-parser.nix { };
       crossrefapi = pySelf.callPackage ./crossrefapi.nix { };
       lammps-logfile = pySelf.callPackage ./lammps-logfile.nix { };
       pyalex = pySelf.callPackage ./pyalex.nix { };
-
-      # pyemf3 = pySelf.callPackage ./pyemf3.nix { };
     }
   );
-
-  # solo1-cli = final.python3Packages.solo1-cli;
 
   keepassxc-proxy-client = final.python3Packages.keepassxc-proxy-client;
   jsonc-parser = final.python3Packages.jsonc-parser;
   crossrefapi = final.python3Packages.crossrefapi;
   lammps-logfile = final.python3Packages.lammps-logfile;
   pyalex = final.python3Packages.pyalex;
-
-  # pyemf3 = final.python3Packages.pyemf3;
-  # veusz = prev.callPackage ./veusz { };
 
   # kdePackages = prev.kdePackages.overrideScope (kfinal: kprev: {
   #   dolphin = prev.symlinkJoin {
@@ -81,28 +73,5 @@ final: prev:
     ];
   };
 
-  # waybar = prev.waybar.overrideAttrs (old: {
-  #   src = final.fetchFromGitHub {
-  #     owner = "Alexays";
-  #     repo = "Waybar";
-  #     rev = "c15ec02ede4343592a59eb5c2ff4443c9c045f7c";
-  #     hash = "sha256-mBDWjeeIuFfDZQuBxHu+EpbJ+GMbbSxpRz0WVM2N+ZI=";
-  #   };
-
-  #   postUnpack = ''
-  #     pushd "$sourceRoot"
-  #     cp -R --no-preserve=mode,ownership ${final.libcava.src} subprojects/cava-${final.libcava.version}
-  #     patchShebangs .
-  #     popd
-  #   '';
-
-  #   buildInputs =
-  #     old.buildInputs
-  #     ++ (with final; [
-  #       modemmanager
-  #       libepoxy
-  #     ]);
-  # });
-
-  mdref = final.callPackage ./mdref.nix {};
+  mdref = final.callPackage ./mdref.nix { };
 }
