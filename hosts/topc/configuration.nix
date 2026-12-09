@@ -3,6 +3,7 @@
     ../../universal/system-modules/user.nix
     ../../universal/system-modules/core.nix
     ../../universal/system-modules/zram.nix
+    ../../universal/system-modules/ssd.nix
     ./hardware-configuration.nix
     ./system-modules
   ];
@@ -61,8 +62,6 @@
 
   nix = {
     settings = {
-      auto-optimise-store = true;
-
       substituters = [
         "https://mirror.yandex.ru/nixos?priority=30"
         "https://cache.nixos.org?priority=50"

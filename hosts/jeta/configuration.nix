@@ -15,6 +15,7 @@
     ./system-modules
     ../../universal/system-modules/core.nix
     ../../universal/system-modules/zram.nix
+    ../../universal/system-modules/ssd.nix
   ];
 
   age = {
@@ -114,11 +115,6 @@
     blueman.enable = true;
     gvfs.enable = true;
     homed.enable = true;
-    smartd = {
-      enable = true;
-      autodetect = true;
-      notifications.wall.enable = true;
-    };
     avahi = {
       # For printing, but it's here because it's network-related
       # and putting it in networking module would've been amigious
@@ -371,7 +367,6 @@
 
   nix = {
     settings = {
-      auto-optimise-store = true;
       substituters = [
         "https://mirror.yandex.ru/nixos?priority=30"
         # "https://ayugram-desktop.cachix.org?priority=40"
