@@ -164,6 +164,20 @@
     ];
   };
 
+  age = {
+    ageBin = "PATH=$PATH:${lib.makeBinPath [ pkgs.age-plugin-yubikey ]} ${pkgs.age}/bin/age";
+    secrets = {
+      "nix-access-tokens" = {
+        owner = cfg.username;
+        mode = "0400";
+      };
+      "nix-netrc" = {
+        owner = cfg.username;
+        mode = "0400";
+      };
+    };
+  };
+
   nix = {
     channel.enable = false;
     optimise = {
@@ -205,7 +219,7 @@
       ];
     };
     extraOptions = ''
-      !include ${config.age.secrets."nix-access-tokens.conf".path}
+      !include ${config.age.secrets."nix-access-tokens".path}
     '';
   };
 

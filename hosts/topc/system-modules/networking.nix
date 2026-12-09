@@ -21,7 +21,7 @@
       enable = true;
       package = pkgs.nix-serve-ng;
       openFirewall = true;
-      secretKeyFile = config.age.secrets."store-key".path;
+      secretKeyFile = config.age.secrets."store-sign".path;
     };
     samba = {
       enable = true;

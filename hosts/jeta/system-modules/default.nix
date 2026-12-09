@@ -7,8 +7,7 @@
     ./proxychains.nix
     ./printing.nix
     ./fixes.nix
-    ./immich.nix
-    # ./openssh.nix
+    ./dnscrypt-proxy
     # ./syncthing.nix
     # ./flatpak.nix
   ];

@@ -2,9 +2,8 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 {
-  config,
   pkgs,
-  lib,
+  mylib,
   cfg,
   ...
 }:
@@ -17,6 +16,7 @@
     ../../universal/system-modules/core.nix
     ../../universal/system-modules/zram.nix
     ../../universal/system-modules/ssd.nix
+    ../../devices/disk-samsung-9100-pro.nix
   ];
 
   age = {
@@ -24,61 +24,7 @@
       "/root/keys/actual_age_root.key"
       "${cfg.flakepath}/secrets/keys/yubikey-identity.pub"
     ];
-    secrets = {
-      "nix-access-tokens.conf" = {
-        file = ../../${cfg.secrets}/nix-access-tokens.conf.age;
-        owner = cfg.username;
-        mode = "0400";
-      };
-      "nix-netrc" = {
-        file = ../../${cfg.secrets}/nix-netrc.age;
-        owner = cfg.username;
-        mode = "0400";
-      };
-      "store-key" = {
-        file = ../../secrets/agenix/jeta/store-key;
-        mode = "0400";
-      };
-      "dnscrypt-web" = {
-        file = ../../${cfg.secrets}/dnscrypt.web.age;
-        mode = "0400";
-        owner = "dnscrypt-proxy";
-        group = "dnscrypt-proxy";
-      };
-      "dnscrypt-doh" = {
-        file = ../../${cfg.secrets}/dnscrypt.doh.age;
-        mode = "0400";
-        owner = "dnscrypt-proxy";
-        group = "dnscrypt-proxy";
-      };
-      "ugreen" = {
-        file = ../../${cfg.secrets}/ugreen.key.age;
-      };
-      # "syncthingPass" = {
-      #   file = ../../${cfg.secrets}/syncthingPass.age;
-      # };
-    };
-    ageBin = "PATH=$PATH:${lib.makeBinPath [ pkgs.age-plugin-yubikey ]} ${pkgs.age}/bin/age";
-  };
-
-  environment.etc.crypttab.text = ''
-    urgsms UUID=d54a4db0-83ab-44da-a912-fd14b14a925a ${
-      config.age.secrets."ugreen".path
-    } luks,nofail,noauto,keyfile-timeout=3s,x-systemd.device-timeout=3s
-  '';
-
-  fileSystems."/mnt/sms" = {
-    device = "/dev/mapper/urgsms";
-    fsType = "btrfs";
-    options = [
-      "nofail"
-      "noauto"
-      "noatime"
-      "compress=zstd:3"
-      # "x-systemd.automount"
-      "x-systemd.device-timeout=3s"
-      "x-systemd.requires=systemd-cryptsetup@urgsms.service"
-    ];
+    secrets = mylib.loadAgenixRules ./secrets/agenix-rules.nix;
   };
 
   time.timeZone = "Europe/Moscow";
@@ -170,9 +116,7 @@
         thunar-media-tags-plugin
       ];
     };
-    ssh = {
-      startAgent = false;
-    };
+    ssh.startAgent = false;
     gnupg = {
       agent = {
         enable = false;
@@ -191,21 +135,14 @@
       # avoids dbus-broker warnings without granting extra SetHostName access.
       netdev = { };
       plugdev = { };
-      dnscrypt-proxy = { };
     };
-    users = {
-      dnscrypt-proxy = {
-        isSystemUser = true;
-        group = "dnscrypt-proxy";
-      };
-      "${cfg.username}" = {
-        extraGroups = [
-          "networkmanager"
-          "scanner"
-          "lp"
-        ];
-        # packages = with pkgs; [ ];
-      };
+    users."${cfg.username}" = {
+      extraGroups = [
+        "networkmanager"
+        "scanner"
+        "lp"
+      ];
+      # packages = with pkgs; [ ];
     };
   };
 

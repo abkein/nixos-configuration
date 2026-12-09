@@ -69,16 +69,16 @@ in
     ../../options/home-manager/better-code
   ];
 
-  age = {
-    identityPaths = [ "${config.home.homeDirectory}/Documents/private/actual_age.key" ];
-    secrets = {
-      "syncthingPass" = {
-        file = ../../${cfg.secrets}/syncthingPass.age;
-      };
-    };
-    # ageBin = "PATH=$PATH:${lib.makeBinPath [ pkgs.age-plugin-yubikey ]} ${pkgs.age}/bin/age";
-    secretsDir = "${cfg.xdg.runtimeDir}/agenix";
-  };
+  # age = {
+  #   identityPaths = [ "${config.home.homeDirectory}/Documents/private/actual_age.key" ];
+  #   secrets = {
+  #     "syncthingPass" = {
+  #       file = ../../${cfg.secrets}/syncthingPass.age;
+  #     };
+  #   };
+  #   # ageBin = "PATH=$PATH:${lib.makeBinPath [ pkgs.age-plugin-yubikey ]} ${pkgs.age}/bin/age";
+  #   secretsDir = "${cfg.xdg.runtimeDir}/agenix";
+  # };
 
   xdg = {
     userDirs = {
