@@ -34,8 +34,7 @@
         mode = "0400";
       };
       "store-key" = {
-        file = ../../${cfg.secrets}/store-key;
-        # owner = cfg.username;
+        file = ../../secrets/agenix/jeta/store-key;
         mode = "0400";
       };
       "dnscrypt-web" = {
@@ -387,6 +386,8 @@
         # "ayugram-desktop.cachix.org:AZ5EqHrJsAKL5YkZYLPEsb1FdD9QlypUwQ0REcJftgA="
         # "anyrun.cachix.org-1:pqBobmOjI7nKlsUMV25u9QHa9btJK65/C8vnO3p346s="
       ];
+      extra-substituters = [ "http://192.168.0.100:5000?priority=10" ];
+      extra-trusted-public-keys = [ "topc-1:eEz1crbwgQmKJer418crLyNQWkeZx50eSsdBqCQMPv8=" ];
     };
   };
 

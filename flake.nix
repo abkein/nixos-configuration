@@ -283,6 +283,62 @@
                 }
               ];
           };
+        topc =
+          let
+            cfg = rec {
+              system = "x86_64-linux";
+              hostname = "topc";
+              username = "kein";
+              userhome = "/home/${username}";
+              uid = 1000;
+              xdg.runtimeDir = "\${XDG_RUNTIME_DIR:-/run/user/${toString uid}}";
+              flakepath = "${userhome}/nixos-configuration";
+              inherit secrets useAgenixRekey;
+            };
+            ipkgs = _ipkgs cfg.system;
+            specialArgs = { inherit ipkgs cfg mylib; };
+          in
+          lib.nixosSystem {
+            inherit (cfg) system;
+            inherit specialArgs;
+            modules =
+              (
+                with inputs;
+                [
+                  home-manager.nixosModules.home-manager
+                  disko.nixosModules.disko
+                  agenix.nixosModules.default
+                  lanzaboote.nixosModules.lanzaboote
+                ]
+                ++ (lib.optionals cfg.useAgenixRekey [ agenix-rekey.nixosModules.default ])
+              )
+              ++ [
+                ./hosts/topc
+                {
+                  nixpkgs = {
+                    config = {
+                      allowUnfree = true;
+                      rocmSupport = true;
+                      warnUndeclaredOptions = true;
+                      permittedInsecurePackages = [ ];
+                    };
+                    overlays = [ self.overlays.default ];
+                  };
+                  environment.systemPackages = with ipkgs; [ (if cfg.useAgenixRekey then agenix-rekey else agenix) ];
+                  home-manager = {
+                    useGlobalPkgs = true;
+                    useUserPackages = true;
+                    backupFileExtension = "hm-backup";
+                    overwriteBackup = true;
+                    sharedModules = with inputs; [ agenix.homeManagerModules.default ];
+                    users = {
+                      "${cfg.username}" = ./hosts/topc/home-manager.nix;
+                    };
+                    extraSpecialArgs = specialArgs;
+                  };
+                }
+              ];
+          };
         yun =
           let
             cfg = rec {

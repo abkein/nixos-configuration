@@ -39,8 +39,10 @@ in
       enable = true;
       openFirewall = true;
       settings = {
-        PasswordAuthentication = false;
         PermitRootLogin = "no";
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        AllowUsers = [ "kein" ];
       };
     };
     iperf3 = {
