@@ -2,6 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 {
+  config,
   pkgs,
   lib,
   cfg,
@@ -61,7 +62,9 @@
   };
 
   environment.etc.crypttab.text = ''
-    urgsms UUID=d54a4db0-83ab-44da-a912-fd14b14a925a /run/agenix/ugreen luks,nofail,noauto,keyfile-timeout=3s,x-systemd.device-timeout=3s
+    urgsms UUID=d54a4db0-83ab-44da-a912-fd14b14a925a ${
+      config.age.secrets."ugreen".path
+    } luks,nofail,noauto,keyfile-timeout=3s,x-systemd.device-timeout=3s
   '';
 
   fileSystems."/mnt/sms" = {
