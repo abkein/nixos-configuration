@@ -3,7 +3,6 @@
   pkgs,
   lib,
   ipkgs,
-  cfg,
   ...
 }:
 let

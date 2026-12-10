@@ -30,4 +30,5 @@ in
       };
     };
   };
+  unused = [ home ];
 }

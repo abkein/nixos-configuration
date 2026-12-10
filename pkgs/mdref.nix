@@ -21,13 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-7VNSg1lIyuF5CMsrIluW3VYnVaZ8ktxBM2uPgUsxX20=";
 
-  nativeBuildInputs = [
-    pkg-config
-  ];
+  nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [
-    oniguruma
-  ];
+  buildInputs = [ oniguruma ];
 
   # doCheck = false;
   checkFlags = [
