@@ -55,16 +55,12 @@
               22 # SSH
               1716 # KDEconnect
               5000 # nix-serve
-              139 # Samba
-              445 # Samba
             ]
           )
           (allowLAN "udp"
             [ "wlan0" "eth0" ]
             [
               1716 # KDEconnect
-              137 # Samba
-              138 # Samba
             ]
           )
         ];
