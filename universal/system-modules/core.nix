@@ -112,8 +112,6 @@
     };
   };
 
-  systemd.tmpfiles.rules = [ "d /root/.Trash 0700 root root - -" ];
-
   environment = {
     systemPackages =
       (with pkgs; [
@@ -177,6 +175,8 @@
       };
     };
   };
+
+  nixpkgs.hostPlatform = cfg.system;
 
   nix = {
     channel.enable = false;
