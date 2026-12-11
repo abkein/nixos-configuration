@@ -189,8 +189,6 @@
     let
       lib = nixpkgs.lib;
       mylib = import ./mylib { inherit lib; };
-      useAgenixRekey = false;
-      secrets = "secrets/agenix/encrypted";
       _ipkgs =
         system:
         with inputs;
@@ -202,8 +200,7 @@
           litefind = litefind.packages.${system}.default;
           disko = disko.packages.${system}.disko;
           waybar = waybar.packages.${system}.waybar;
-        }
-        // (lib.optionalAttrs useAgenixRekey { agenix-rekey = agenix-rekey.packages.${system}.default; });
+        };
     in
     {
       overlays.default = import ./pkgs/overlay.nix;
@@ -218,7 +215,6 @@
               uid = 1000;
               xdg.runtimeDir = "\${XDG_RUNTIME_DIR:-/run/user/${toString uid}}";
               flakepath = "${userhome}/nixos-configuration";
-              inherit secrets useAgenixRekey;
             };
             ipkgs = _ipkgs cfg.system;
             specialArgs = { inherit ipkgs cfg mylib; };
@@ -237,7 +233,6 @@
                   stylix.nixosModules.stylix
                   lanzaboote.nixosModules.lanzaboote
                 ]
-                ++ (lib.optionals cfg.useAgenixRekey [ agenix-rekey.nixosModules.default ])
               )
               ++ [
                 ./hosts/jeta
@@ -258,7 +253,7 @@
                       ])
                       ++ [ self.overlays.default ];
                   };
-                  environment.systemPackages = with ipkgs; [ (if cfg.useAgenixRekey then agenix-rekey else agenix) ];
+                  environment.systemPackages = with ipkgs; [ agenix ];
                   home-manager = {
                     useGlobalPkgs = true;
                     useUserPackages = true;
@@ -283,7 +278,6 @@
               uid = 1000;
               xdg.runtimeDir = "\${XDG_RUNTIME_DIR:-/run/user/${toString uid}}";
               flakepath = "${userhome}/nixos-configuration";
-              inherit secrets useAgenixRekey;
             };
             ipkgs = _ipkgs cfg.system;
             specialArgs = { inherit ipkgs cfg mylib; };
@@ -300,7 +294,6 @@
                   agenix.nixosModules.default
                   lanzaboote.nixosModules.lanzaboote
                 ]
-                ++ (lib.optionals cfg.useAgenixRekey [ agenix-rekey.nixosModules.default ])
               )
               ++ [
                 ./hosts/topc
@@ -314,7 +307,7 @@
                     };
                     overlays = [ self.overlays.default ];
                   };
-                  environment.systemPackages = with ipkgs; [ (if cfg.useAgenixRekey then agenix-rekey else agenix) ];
+                  environment.systemPackages = with ipkgs; [ agenix ];
                   home-manager = {
                     useGlobalPkgs = true;
                     useUserPackages = true;
@@ -339,7 +332,6 @@
               uid = 1000;
               xdg.runtimeDir = "\${XDG_RUNTIME_DIR:-/run/user/${toString uid}}";
               flakepath = "${userhome}/nixos-configuration";
-              inherit secrets useAgenixRekey;
             };
             ipkgs = _ipkgs cfg.system;
             specialArgs = { inherit ipkgs cfg; };
@@ -355,7 +347,6 @@
                   disko.nixosModules.disko
                   agenix.nixosModules.default
                 ]
-                ++ (lib.optionals cfg.useAgenixRekey [ agenix-rekey.nixosModules.default ])
               )
               ++ [
                 ./hosts/yun
@@ -363,7 +354,7 @@
                   nixpkgs = {
                     overlays = [ self.overlays.default ];
                   };
-                  environment.systemPackages = with ipkgs; [ (if cfg.useAgenixRekey then agenix-rekey else agenix) ];
+                  environment.systemPackages = with ipkgs; [ agenix ];
                   home-manager = {
                     useGlobalPkgs = true;
                     useUserPackages = true;
@@ -380,12 +371,6 @@
           };
       };
     }
-    // (lib.optionalAttrs useAgenixRekey {
-      agenix-rekey = inputs.agenix-rekey.configure {
-        userFlake = self;
-        nixosConfigurations = self.nixosConfigurations;
-      };
-    })
     // (inputs.flake-utils.lib.eachDefaultSystem (
       system:
       let
