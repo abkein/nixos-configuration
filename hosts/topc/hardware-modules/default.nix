@@ -2,6 +2,6 @@
   imports = [
     ./facter
     ./zenpower.nix
-    ./it87
+    ./it87.nix
   ];
 }
