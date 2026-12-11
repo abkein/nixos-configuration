@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, ... }: {
   services.gpg-agent = {
     enable = true;
     enableBashIntegration = true;
@@ -7,8 +7,8 @@
     grabKeyboardAndMouse = true;
     pinentry = {
       # package = pkgs.pinentry-all;
-      package = pkgs.wayprompt;
-      program = "pinentry-wayprompt";
+      # package = pkgs.wayprompt;
+      # program = "pinentry-wayprompt";
     };
     enableExtraSocket = true;
     # https://github.com/drduh/YubiKey-Guide/blob/master/config/gpg-agent.conf

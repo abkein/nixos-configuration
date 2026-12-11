@@ -120,7 +120,7 @@
     gnupg = {
       agent = {
         enable = false;
-        pinentryPackage = pkgs.wayprompt;
+        # pinentryPackage = pkgs.wayprompt;
         enableSSHSupport = false;
         # enableExtraSocket =
         enableBrowserSocket = true;

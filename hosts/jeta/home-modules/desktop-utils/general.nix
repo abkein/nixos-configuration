@@ -11,7 +11,6 @@
     ydotool
     wl-clipboard
     wev
-    wayprompt
 
     xdg-utils
     xdg-user-dirs

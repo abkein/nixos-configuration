@@ -529,8 +529,7 @@
         "stylix": "stylix",
         "systems": "systems",
         "treefmt-nix": "treefmt-nix",
-        "waybar": "waybar",
-        "wayptompt": "wayptompt"
+        "waybar": "waybar"
       }
     },
     "rust-overlay": {
@@ -713,29 +712,6 @@
         "owner": "Alexays",
         "repo": "Waybar",
         "type": "github"
-      }
-    },
-    "wayptompt": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "utils": [
-          "flake-utils"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794824279,
-        "narHash": "sha256-MecMTC0u68RYNTtDPc8eLX1w11JzPirEJKOfFDkRYQE=",
-        "ref": "refs/heads/master",
-        "rev": "faccde0c453d250801cd7dc62d6074521a4462ba",
-        "revCount": 95,
-        "type": "git",
-        "url": "https://git.mzte.de/LordMZTE/wayprompt.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.mzte.de/LordMZTE/wayprompt.git"
       }
     }
   },

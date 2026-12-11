@@ -25,7 +25,7 @@
           # Remove extra spacing from display
           compact = false;
           # Pinentry command e.g. `pinentry-gtk`
-          pinentry = "pinentry-wayprompt";
+          pinentry = "${pkgs.pinentry-gnome3}/bin/pinentry-gnome3";
           # String of 4 unicode characters representing 1-4 bars strength
           wifi_chars = "▂▄▆█";
           # Characters representing signal strength as an icon
