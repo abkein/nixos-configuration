@@ -1,4 +1,4 @@
-{ mylib, cfg, ... }: {
+{ mylib, ... }: {
   imports = [
     ../../universal/system-modules/user.nix
     ../../universal/system-modules/core.nix
@@ -14,36 +14,7 @@
     secrets = mylib.loadAgenixRules ./secrets/agenix-rules.nix;
   };
 
-  # environment.etc.crypttab.text = ''
-  #   urgsms UUID=d54a4db0-83ab-44da-a912-fd14b14a925a ${
-  #     config.age.secrets."ugreen".path
-  #   } luks,nofail,noauto,keyfile-timeout=3s,x-systemd.device-timeout=3s
-  # '';
-
-  # fileSystems."/mnt/sms" = {
-  #   device = "/dev/mapper/urgsms";
-  #   fsType = "btrfs";
-  #   options = [
-  #     "nofail"
-  #     "noauto"
-  #     "noatime"
-  #     "compress=zstd:3"
-  #     # "x-systemd.automount"
-  #     "x-systemd.device-timeout=3s"
-  #     "x-systemd.requires=systemd-cryptsetup@urgsms.service"
-  #   ];
-  # };
-
   time.timeZone = "Europe/Moscow";
-
-  users.users = {
-    ${cfg.username} = {
-      # packages = with pkgs; [ ];
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJF5/M+hRBcahbnuGK+iHB0obByeYzJxsKKRHpO7gxXP"
-      ];
-    };
-  };
 
   nix = {
     settings = {

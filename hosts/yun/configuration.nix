@@ -25,22 +25,6 @@
 
   time.timeZone = "Europe/Helsinki";
 
-  # environment.systemPackages = with pkgs; [
-  # ];
-
-  users.users = {
-    ${cfg.username} = {
-      hashedPassword = "$y$j9T$g95Qjm6uFhDpwt19Mc81D0$Et9NONGjndR21I5qopLLE2X/dqs6Ut4Hxw/VzI6GU24";
-      # packages = with pkgs; [ ];
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJF5/M+hRBcahbnuGK+iHB0obByeYzJxsKKRHpO7gxXP"
-      ];
-    };
-  };
-
-  # programs = {
-  # };
-
   nix = {
     settings = {
       substituters = [

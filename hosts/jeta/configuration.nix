@@ -116,13 +116,6 @@
         thunar-media-tags-plugin
       ];
     };
-    ssh.startAgent = false;
-    gnupg = {
-      agent = {
-        enable = false;
-        enableSSHSupport = false;
-      };
-    };
   };
 
   users = {

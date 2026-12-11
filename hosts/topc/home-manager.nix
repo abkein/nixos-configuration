@@ -1,5 +1,4 @@
 {
-  # config,
   pkgs,
   ...
 }:
@@ -10,7 +9,6 @@
     ../../universal/home-modules/ssh.nix
     ../../universal/home-modules/gnupg.nix
     ../../universal/home-modules/fix-python-history.nix
-    # ./home-modules
   ];
 
   home = {
@@ -30,5 +28,4 @@
       ))
     ];
   };
-
 }
