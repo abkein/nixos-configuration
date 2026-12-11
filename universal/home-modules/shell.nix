@@ -25,6 +25,15 @@
       enableBashIntegration = true;
       enableZshIntegration = true;
     };
+    gh = {
+      enable = true;
+      hosts = {
+        "github.com" = {
+          user = "abkein";
+        };
+      };
+      settings.git_protocol = "ssh";
+    };
     git = {
       enable = true;
       package = pkgs.gitFull;
@@ -63,7 +72,7 @@
         hlsearch = true;
         hltaberrors = true;
         parsecursor = true;
-        showchars = "tab=>,space=.,itab=|>,ispace=|";
+        showchars = "tab=→,space=·,itab=→,ispace=·";
         tabstospaces = true;
         colorscheme = "atom-dark";
       };

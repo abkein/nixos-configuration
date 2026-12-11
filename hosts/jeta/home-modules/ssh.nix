@@ -113,24 +113,11 @@ let
 in
 {
   systemd.user.tmpfiles.rules = [
-    "d ${config.home.homeDirectory}/.ssh 0700 ${config.home.username} users - -"
     "r ${config.home.homeDirectory}/.ssh/notify-ignore - - - - -"
   ];
-  services.ssh-agent.enable = true;
   programs.ssh = {
-    enable = true;
-    package = pkgs.openssh;
-    enableDefaultConfig = false;
     settings = {
       "*" = {
-        AddKeysToAgent = "confirm";
-        Compression = "no";
-        ConnectionAttempts = 4;
-        ControlMaster = "no";
-        ControlPath = "${config.home.homeDirectory}/.ssh/master-%r@%n:%p";
-        ControlPersist = "no";
-        EnableSSHKeysign = "yes";
-        HashKnownHosts = "no";
         LocalCommand = lib.escapeShellArgs [
           "${ssh-notify}"
           "%r"
@@ -139,14 +126,7 @@ in
           "%h"
           "%k"
         ];
-        PermitLocalCommand = "yes";
         ProxyCommand = genericProxyCommand;
-        ServerAliveCountMax = 3;
-        ServerAliveInterval = 3;
-        StrictHostKeyChecking = "accept-new";
-        UpdateHostKeys = "yes";
-        UserKnownHostsFile = "${config.home.homeDirectory}/.ssh/known_hosts";
-        # VisualHostKey = "yes";
       };
       fisher = with ssh-creds.fisher; {
         header = "Host fisher ${host}";
@@ -164,16 +144,6 @@ in
         HostName = host;
         User = "kein";
         AddressFamily = "inet6";
-      };
-      topc = {
-        header = "Host topc topc.lan";
-        HostName = "192.168.0.100";
-        User = "kein";
-      };
-      github = {
-        header = "Host github github.com";
-        HostName = "github.com";
-        User = "git";
       };
       freedesktop = {
         header = "Host freedesktop gitlab.freedesktop ssh.gitlab.freedesktop.org";

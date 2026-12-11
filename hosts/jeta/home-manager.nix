@@ -62,6 +62,8 @@ in
   imports = [
     ../../universal/home-modules/home.nix
     ../../universal/home-modules/shell.nix
+    ../../universal/home-modules/ssh.nix
+    ../../universal/home-modules/gnupg.nix
     ../../universal/home-modules/fix-python-history.nix
     ./home-modules
     ../../options/home-manager/zotero
@@ -80,18 +82,11 @@ in
   # };
 
   xdg = {
-    userDirs = {
-      enable = true;
-      createDirectories = true;
-      setSessionVariables = true;
-      extraConfig = {
-        SCREENSHOTS = "${config.xdg.userDirs.pictures}/Screenshots";
-        WALLPAPERS = "${config.xdg.userDirs.pictures}/Wallpapers";
-      };
+    userDirs.extraConfig = {
+      SCREENSHOTS = "${config.xdg.userDirs.pictures}/Screenshots";
+      WALLPAPERS = "${config.xdg.userDirs.pictures}/Wallpapers";
     };
-    mime = {
-      enable = true;
-    };
+    mime.enable = true;
     autostart = {
       enable = true;
       readOnly = true;
@@ -286,15 +281,6 @@ in
     #   package = ipkgs.claude-code;
     #   configDir = "${config.xdg.configHome}/claude";
     # };
-    gh = {
-      enable = true;
-      hosts = {
-        "github.com" = {
-          user = "abkein";
-        };
-      };
-      settings.git_protocol = "ssh";
-    };
     git = {
       signing = {
         signByDefault = true;

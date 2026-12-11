@@ -13,10 +13,8 @@
     wev
 
     xdg-utils
-    xdg-user-dirs
     xdg-launch
     xdg-terminal-exec
-    xdg-ninja
   ];
 
   programs = {
