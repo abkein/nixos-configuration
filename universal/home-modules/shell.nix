@@ -13,7 +13,7 @@
         proc_per_core = true;
         freq_mode = "range";
         use_fstab = false;
-        disks_filter = "exclude=/nix/store /boot";
+        disks_filter = "exclude=/nix/store /boot /.swapvol";
       };
     };
     eza = {
