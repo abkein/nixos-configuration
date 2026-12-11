@@ -295,7 +295,7 @@
                       allowUnfree = true;
                       rocmSupport = true;
                       warnUndeclaredOptions = true;
-                      permittedInsecurePackages = [ ];
+                      # permittedInsecurePackages = [ ];
                     };
                     overlays = [ self.overlays.default ];
                   };
