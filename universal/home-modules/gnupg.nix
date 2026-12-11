@@ -1,10 +1,11 @@
-{ config, ... }: {
+{ config, pkgs, ... }: {
   services.gpg-agent = {
     enable = true;
     enableBashIntegration = true;
     enableZshIntegration = true;
     enableSshSupport = false;
     grabKeyboardAndMouse = true;
+    pinentry.package = pkgs.pinentry-all;
     # https://github.com/drduh/YubiKey-Guide/blob/master/config/gpg-agent.conf
     # https://www.gnupg.org/documentation/manuals/gnupg/Agent-Options.html
     # ttyname $GPG_TTY
