@@ -136,7 +136,7 @@
     # };
 
     llm-agents = {
-      url = "github:numtide/llm-agents.nix";
+      url = "github:abkein/llm-agents.nix/codex_177";
       # url = "git+file:/home/kein/Projects/chatgpt/llm-agents.nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
