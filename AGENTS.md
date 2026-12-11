@@ -4,6 +4,7 @@ This repository contains the Nix flake for the current system and related packag
 
 - `jeta`: current laptop, `x86_64-linux`, user `kein`.
 - `yun`: remote VPS used as a proxy/VPN, also `x86_64-linux`, user `kein`.
+- `topc`: local mini-PC, used as a home-server, also `x86_64-linux`, user `kein`.
 
 ## Where to make changes
 
@@ -57,20 +58,6 @@ and `system-modules/xray/` for proxy configuration.
 - For new inputs in this flake, make their nixpkgs input follow this flake's `nixpkgs` where supported. Preserve the
   existing lock file unless the task requires a dependency update; update only the relevant inputs.
 
-- For a separate helper flake, reuse this system flake's inputs instead of introducing an independent nixpkgs revision:
-
-  ```nix
-  {
-    inputs = {
-      system-flake.url = "path:/home/kein/nixos-configuration";
-      nixpkgs.follows = "system-flake/nixpkgs";
-      flake-utils.follows = "system-flake/flake-utils";
-    };
-  }
-  ```
-
-  This example is for other flakes, not for `flake.nix` in this repository itself.
-
 ## Validation
 
 Choose checks appropriate to the change. Documentation-only edits do not require Nix builds.
@@ -106,7 +93,7 @@ Choose checks appropriate to the change. Documentation-only edits do not require
 ## Git and sensitive files
 
 - Preserve existing working-tree changes; inspect the starting state before editing.
-- `.gitattributes` is the source of truth for `git-agecrypt` protection. It covers `AGENTS.md` as well as selected files
+- `.gitattributes` is the source of truth for `git-agecrypt` protection. It covers selected files
   under `shadow/`; do not assume every file in that directory is encrypted.
 - Locally readable protected files can contain private configuration. Avoid reproducing their contents in logs, reports
   or commits outside their protected paths.
