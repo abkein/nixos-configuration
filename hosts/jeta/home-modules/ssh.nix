@@ -112,9 +112,7 @@ let
     );
 in
 {
-  systemd.user.tmpfiles.rules = [
-    "r ${config.home.homeDirectory}/.ssh/notify-ignore - - - - -"
-  ];
+  systemd.user.tmpfiles.rules = [ "r ${config.home.homeDirectory}/.ssh/notify-ignore - - - - -" ];
   programs.ssh = {
     settings = {
       "*" = {

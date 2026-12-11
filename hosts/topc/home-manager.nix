@@ -1,8 +1,4 @@
-{
-  pkgs,
-  ...
-}:
-{
+{ pkgs, ... }: {
   imports = [
     ../../universal/home-modules/home.nix
     ../../universal/home-modules/shell.nix

@@ -190,9 +190,7 @@
       lib = nixpkgs.lib;
       mylib = import ./mylib { inherit lib; };
       _ipkgs =
-        system:
-        with inputs;
-        {
+        system: with inputs; {
           agenix = agenix.packages.${system}.default;
           codex = llm-agents.packages.${system}.codex;
           chatgpt = llm-agents.packages.${system}.chatgpt;
@@ -223,17 +221,14 @@
             inherit (cfg) system;
             inherit specialArgs;
             modules =
-              (
-                with inputs;
-                [
-                  nur.modules.nixos.default
-                  home-manager.nixosModules.home-manager
-                  disko.nixosModules.disko
-                  agenix.nixosModules.default
-                  stylix.nixosModules.stylix
-                  lanzaboote.nixosModules.lanzaboote
-                ]
-              )
+              (with inputs; [
+                nur.modules.nixos.default
+                home-manager.nixosModules.home-manager
+                disko.nixosModules.disko
+                agenix.nixosModules.default
+                stylix.nixosModules.stylix
+                lanzaboote.nixosModules.lanzaboote
+              ])
               ++ [
                 ./hosts/jeta
                 {
@@ -286,15 +281,12 @@
             inherit (cfg) system;
             inherit specialArgs;
             modules =
-              (
-                with inputs;
-                [
-                  home-manager.nixosModules.home-manager
-                  disko.nixosModules.disko
-                  agenix.nixosModules.default
-                  lanzaboote.nixosModules.lanzaboote
-                ]
-              )
+              (with inputs; [
+                home-manager.nixosModules.home-manager
+                disko.nixosModules.disko
+                agenix.nixosModules.default
+                lanzaboote.nixosModules.lanzaboote
+              ])
               ++ [
                 ./hosts/topc
                 {
@@ -334,20 +326,17 @@
               flakepath = "${userhome}/nixos-configuration";
             };
             ipkgs = _ipkgs cfg.system;
-            specialArgs = { inherit ipkgs cfg; };
+            specialArgs = { inherit ipkgs cfg mylib; };
           in
           lib.nixosSystem {
             inherit (cfg) system;
             inherit specialArgs;
             modules =
-              (
-                with inputs;
-                [
-                  home-manager.nixosModules.home-manager
-                  disko.nixosModules.disko
-                  agenix.nixosModules.default
-                ]
-              )
+              (with inputs; [
+                home-manager.nixosModules.home-manager
+                disko.nixosModules.disko
+                agenix.nixosModules.default
+              ])
               ++ [
                 ./hosts/yun
                 {
