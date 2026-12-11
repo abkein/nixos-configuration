@@ -7,20 +7,20 @@
     ];
     nftables = {
       enable = true;
-      tables = {
-        filter = {
-          enable = true;
-          name = "output";
-          family = "inet";
-          content = ''
-            chain output {
-              type filter hook output priority filter;
-              oifname != "lo" tcp dport 53 counter drop
-              oifname != "lo" udp dport 53 counter drop
-            }
-          '';
-        };
-      };
+      # tables = {
+      #   filter = {
+      #     enable = true;
+      #     name = "output";
+      #     family = "inet";
+      #     content = ''
+      #       chain output {
+      #         type filter hook output priority filter;
+      #         oifname != "lo" tcp dport 53 counter drop
+      #         oifname != "lo" udp dport 53 counter drop
+      #       }
+      #     '';
+      #   };
+      # };
     };
     firewall = {
       enable = true;
