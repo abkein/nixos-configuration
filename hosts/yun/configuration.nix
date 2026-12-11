@@ -1,4 +1,4 @@
-{ cfg, ... }: {
+{ mylib, ... }: {
   imports = [
     ../../universal/system-modules/user.nix
     ../../universal/system-modules/core.nix
@@ -9,18 +9,7 @@
 
   age = {
     identityPaths = [ "/root/keys/actual_age_root.key" ];
-    secrets = {
-      "nix-access-tokens.conf" = {
-        file = ../../${cfg.secrets}/nix-access-tokens.conf.age;
-        owner = cfg.username;
-        mode = "0400";
-      };
-      "nix-netrc" = {
-        file = ../../${cfg.secrets}/nix-netrc.age;
-        owner = cfg.username;
-        mode = "0400";
-      };
-    };
+    secrets = mylib.loadAgenixRules ./secrets/agenix-rules.nix;
   };
 
   time.timeZone = "Europe/Helsinki";
