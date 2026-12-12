@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -47,6 +47,11 @@
   };
 
   hardware = {
+    amdgpu.opencl.enable = true;
+    graphics = {
+      enable = true;
+      extraPackages = with pkgs; [ mesa.opencl ];
+    };
     enableRedistributableFirmware = true;
     cpu.amd.updateMicrocode = true;
   };
