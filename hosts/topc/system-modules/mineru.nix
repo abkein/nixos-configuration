@@ -60,6 +60,12 @@
           };
         };
       };
+      extraEnvironment = {
+        HSA_TOOLS_DISABLE_REGISTER = "1";
+        # /nix/store/9mslhsrwnnkhrwi8ixx84r9fviar5d27-python3.14-transformers-5.22.1/lib/python3.14/site-packages/transformers/integrations/sdpa_attention.py:174: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /build/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:528.)
+        # /nix/store/9mslhsrwnnkhrwi8ixx84r9fviar5d27-python3.14-transformers-5.22.1/lib/python3.14/site-packages/transformers/integrations/sdpa_attention.py:174: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /build/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:588.)
+        TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL = "1";
+      };
     };
     webui = {
       enable = true;
