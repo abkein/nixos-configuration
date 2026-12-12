@@ -3,3 +3,4 @@ hosts/jeta/shadow/xray-creds.nix filter=git-agecrypt diff=git-agecrypt
 hosts/jeta/shadow/xray.json filter=git-agecrypt diff=git-agecrypt
 hosts/yun/shadow/xray-creds.nix filter=git-agecrypt diff=git-agecrypt
 hosts/yun/shadow/network.nix filter=git-agecrypt diff=git-agecrypt
+hosts/topc/system-modules/xray/xray.json filter=git-agecrypt diff=git-agecrypt

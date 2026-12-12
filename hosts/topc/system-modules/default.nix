@@ -4,5 +4,6 @@
     ./networking.nix
     ./dnscrypt-proxy
     ./mineru.nix
+    ./xray
   ];
 }

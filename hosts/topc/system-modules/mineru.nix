@@ -60,12 +60,30 @@
           };
         };
       };
-      extraEnvironment = {
-        HSA_TOOLS_DISABLE_REGISTER = "1";
-        # /nix/store/9mslhsrwnnkhrwi8ixx84r9fviar5d27-python3.14-transformers-5.22.1/lib/python3.14/site-packages/transformers/integrations/sdpa_attention.py:174: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /build/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:528.)
-        # /nix/store/9mslhsrwnnkhrwi8ixx84r9fviar5d27-python3.14-transformers-5.22.1/lib/python3.14/site-packages/transformers/integrations/sdpa_attention.py:174: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /build/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:588.)
-        TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL = "1";
-      };
+      extraEnvironment =
+        let
+          proxy = "socks5h://127.0.0.1:1081";
+          no_proxy = "127.0.0.1,localhost,::1";
+        in
+        {
+          HSA_TOOLS_DISABLE_REGISTER = "1";
+          # /nix/store/9mslhsrwnnkhrwi8ixx84r9fviar5d27-python3.14-transformers-5.22.1/lib/python3.14/site-packages/transformers/integrations/sdpa_attention.py:174: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /build/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:528.)
+          # /nix/store/9mslhsrwnnkhrwi8ixx84r9fviar5d27-python3.14-transformers-5.22.1/lib/python3.14/site-packages/transformers/integrations/sdpa_attention.py:174: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /build/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:588.)
+          TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL = "1";
+
+          HTTP_PROXY = proxy;
+          HTTPS_PROXY = proxy;
+          SOCKS_PROXY = proxy;
+          ALL_PROXY = proxy;
+
+          http_proxy = proxy;
+          https_proxy = proxy;
+          socks_proxy = proxy;
+          all_proxy = proxy;
+
+          NO_PROXY = no_proxy;
+          no_proxy = no_proxy;
+        };
     };
     webui = {
       enable = true;
