@@ -21,11 +21,11 @@ builtins.mapAttrs
     "nix-netrc.age" = { };
     "store-sign.age" = { };
     "dnscrypt-doh.topc.age" = {
-      publicKeys = [ ];
       label = "dnscrypt-doh";
     };
     "dnscrypt-web.topc.age" = {
-      publicKeys = [ ];
       label = "dnscrypt-web";
     };
+    "mineru-llm-api.token.age" = { };
+    "mineru-huggingface.token.age" = { };
   }

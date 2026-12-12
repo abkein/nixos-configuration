@@ -182,6 +182,14 @@
         pre-commit.follows = "pre-commit";
       };
     };
+
+    mineru = {
+      url = "github:abkein/mineru.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
   };
 
   outputs =
@@ -198,6 +206,7 @@
           litefind = litefind.packages.${system}.default;
           disko = disko.packages.${system}.disko;
           waybar = waybar.packages.${system}.waybar;
+          mineru-full = mineru.packages.${system}.mineru-full;
         };
     in
     {
@@ -286,6 +295,7 @@
                 disko.nixosModules.disko
                 agenix.nixosModules.default
                 lanzaboote.nixosModules.lanzaboote
+                mineru.nixosModules.default
               ])
               ++ [
                 ./hosts/topc
@@ -305,7 +315,10 @@
                     useUserPackages = true;
                     backupFileExtension = "hm-backup";
                     overwriteBackup = true;
-                    sharedModules = with inputs; [ agenix.homeManagerModules.default ];
+                    sharedModules = with inputs; [
+                      agenix.homeManagerModules.default
+                      mineru.homeModules.default
+                    ];
                     users = {
                       "${cfg.username}" = ./hosts/topc/home-manager.nix;
                     };
