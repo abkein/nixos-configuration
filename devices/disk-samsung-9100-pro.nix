@@ -16,7 +16,7 @@
       "noatime"
       "compress=zstd:3"
       # "x-systemd.automount"
-      "x-systemd.device-timeout=3s"
+      # Waiting for the mapper includes LUKS unlock time. Keep the short device timeout in crypttab only.
       "x-systemd.requires=systemd-cryptsetup@samsung9100pro.service"
     ];
   };
