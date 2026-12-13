@@ -408,11 +408,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797082239,
-        "narHash": "sha256-uTHHs/2I5+Ml3apDCIYQzsfove/dLJK/pEgWARf8m+Q=",
+        "lastModified": 1797114010,
+        "narHash": "sha256-2lRMiH3FGbAifh6Khz6IlZhst4Ju6wvGZ+saVKZdmDE=",
         "owner": "abkein",
         "repo": "mineru.nix",
-        "rev": "d9d978ab8dbb5121f79bf19a2dd4d5dd915fef6d",
+        "rev": "dee200c965da6dfa54da9e1b17f3a1ecc6a3d6f7",
         "type": "github"
       },
       "original": {

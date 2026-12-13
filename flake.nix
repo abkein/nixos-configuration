@@ -198,7 +198,9 @@
       lib = nixpkgs.lib;
       mylib = import ./mylib { inherit lib; };
       _ipkgs =
-        system: with inputs; {
+        system:
+        with inputs;
+        {
           agenix = agenix.packages.${system}.default;
           codex = llm-agents.packages.${system}.codex;
           chatgpt = llm-agents.packages.${system}.chatgpt;
@@ -206,9 +208,8 @@
           litefind = litefind.packages.${system}.default;
           disko = disko.packages.${system}.disko;
           waybar = waybar.packages.${system}.waybar;
-          mineru-rocm = mineru.packages.${system}.mineru-rocm;
-          mineru-rocm-full = mineru.packages.${system}.mineru-rocm-full;
-        };
+        }
+        // mineru.packages.${system};
     in
     {
       overlays.default = import ./pkgs/overlay.nix;
@@ -264,7 +265,10 @@
                     useUserPackages = true;
                     backupFileExtension = "hm-backup";
                     overwriteBackup = true;
-                    sharedModules = with inputs; [ agenix.homeManagerModules.default ];
+                    sharedModules = with inputs; [
+                      agenix.homeManagerModules.default
+                      mineru.homeModules.default
+                    ];
                     users = {
                       "${cfg.username}" = ./hosts/jeta/home-manager.nix;
                     };

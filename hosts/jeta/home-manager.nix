@@ -252,6 +252,15 @@ in
 
   stylix.targets.micro.enable = false;
   programs = {
+    mineru = {
+      enable = true;
+      homeDir = config.programs.mineru.modelsDir;
+      parse = {
+        remoteUrl = "http://192.168.0.100:8000";
+        tier = "standard";
+        ocrMode = "ocr";
+      };
+    };
     # element-desktop = {
     #   enable = true;
     #   package = pkgs.element-desktop.override {

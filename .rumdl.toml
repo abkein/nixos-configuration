@@ -93,7 +93,7 @@
 
 [MD057]  # existing-relative-links
   absolute-links         = "ignore"   # Defaults to ignore
-  compact-paths          = true
+  compact-paths          = false
   self-referential-links = false      # Warns about a relative link that points at the file it is written in
   # search-paths = ["assets", "images", "attachments"]
   check-frontmatter      = true
