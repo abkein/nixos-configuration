@@ -301,7 +301,7 @@ rec {
 
         mypyCacheDir = vscodeDir + "/mypy_cache";
         dmypyStatusFileLoc = vscodeDir + "dmypy.status";
-        mypyConfigFileLoc = root + "/mypy.ini";
+        mypyConfigFileLoc = root + "/.mypy.ini";
         mypyConfig = {
           mypy = {
             exclude_gitignore = true;
@@ -335,7 +335,7 @@ rec {
         };
 
         ruffCacheDir = vscodeDir + "/ruff_cache";
-        ruffConfigFileLoc = root + "/ruff.toml";
+        ruffConfigFileLoc = root + "/.ruff.toml";
         ruffConfig = {
           cache-dir = ruffCacheDir;
           target-version = shortPyVersion;

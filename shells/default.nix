@@ -134,6 +134,28 @@ in
     }
   );
 
+  student-labs = shells.mkPyShellInteractive (
+    finalContext: with finalContext; {
+      repoName = "student-labs";
+      root = "/home/kein/Documents/" + repoName;
+      overlaidPythonPackages = [
+        (
+          final: prev: pyFinal: pyPrev:
+          { }
+        )
+      ];
+      pythonPackages = [
+        (
+          ps: with ps; [
+            camelot
+            scikit-learn
+          ]
+        )
+      ];
+      pyright_mode = "standard";
+    }
+  );
+
   cfproc = shells.mkPyShellInteractive (
     finalContext: with finalContext; {
       repoName = "cfproc";
