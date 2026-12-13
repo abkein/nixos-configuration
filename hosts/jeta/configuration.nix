@@ -22,7 +22,7 @@
   age = {
     identityPaths = [
       "/root/keys/actual_age_root.key"
-      "${cfg.flakepath}/secrets/keys/yubikey-identity.pub"
+      "${cfg.flakepath}/secrets/yubikey-identity.pub"
     ];
     secrets = mylib.loadAgenixRules ./secrets/agenix-rules.nix;
   };
