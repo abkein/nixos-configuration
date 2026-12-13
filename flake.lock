@@ -384,11 +384,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796973125,
-        "narHash": "sha256-wj99zE8Iu+9EX/8fBg2kMWR5DlU7V+L566xoZsmi+uQ=",
+        "lastModified": 1797202093,
+        "narHash": "sha256-bvgnmkPoGPYluUXlTexDe+PCrQsCKiYMdlwVtSKBcbw=",
         "owner": "abkein",
         "repo": "llm-agents.nix",
-        "rev": "b1fbe025f86036f10b9f72f142cfa3d95888e8f6",
+        "rev": "f134737ce75547e23cee4b62b40590a8d892214a",
         "type": "github"
       },
       "original": {
