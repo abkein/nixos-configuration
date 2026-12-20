@@ -223,10 +223,14 @@
     '';
   };
 
-  security.pki.certificateFiles = [ ../../resources/certificates/root-ca.crt ];
-
   security = {
+    pki.certificateFiles = [ ../../resources/certificates/root-ca.crt ];
+    sudo = {
+      enable = true;
+      wheelNeedsPassword = true;
+    };
     wrappers = {
+      # su.enable = false;
       ping = {
         owner = "root";
         group = "root";
