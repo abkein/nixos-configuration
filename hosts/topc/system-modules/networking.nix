@@ -6,16 +6,7 @@
   };
 
   services = {
-    openssh = {
-      enable = true;
-      openFirewall = true;
-      settings = {
-        PermitRootLogin = "no";
-        PasswordAuthentication = false;
-        KbdInteractiveAuthentication = false;
-        AllowUsers = [ "kein" ];
-      };
-    };
+    openssh.openFirewall = true;
     nix-serve = {
       enable = true;
       package = pkgs.nix-serve-ng;

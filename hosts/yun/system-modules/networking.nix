@@ -35,16 +35,7 @@ in
   };
 
   services = {
-    openssh = {
-      enable = true;
-      openFirewall = true;
-      settings = {
-        PermitRootLogin = "no";
-        PasswordAuthentication = false;
-        KbdInteractiveAuthentication = false;
-        AllowUsers = [ "kein" ];
-      };
-    };
+    openssh.openFirewall = true;
     iperf3 = {
       enable = true;
       openFirewall = true;

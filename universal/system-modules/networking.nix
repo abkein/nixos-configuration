@@ -35,6 +35,15 @@
   };
 
   services = {
+    openssh = {
+      enable = true;
+      settings = {
+        PermitRootLogin = "no";
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
+        AllowUsers = [ cfg.username ];
+      };
+    };
     vnstat.enable = true;
     resolved.enable = true;
     dnscrypt-proxy = {
