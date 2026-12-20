@@ -157,6 +157,17 @@
         ];
         theme = "agnoster";
       };
+      initContent = ''
+        PROMPT='%K{004}%F{000} %T%f%k%K{0}%F{004}%f%k'"$PROMPT"
+
+        autoload -Uz add-zle-hook-widget
+
+        _refresh_prompt_time() {
+            zle reset-prompt
+        }
+
+        add-zle-hook-widget line-finish _refresh_prompt_time
+      '';
     };
   };
 }
