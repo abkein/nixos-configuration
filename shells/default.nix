@@ -92,6 +92,8 @@ in
         mpi
         adios2
         nlohmann_json
+        hdf5
+        argparse
       ]);
 
       cppcheckSuppressions = [
