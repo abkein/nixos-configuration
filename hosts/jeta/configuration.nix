@@ -2,6 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 {
+  config,
   pkgs,
   mylib,
   cfg,
@@ -293,7 +294,22 @@
     };
   };
 
+  programs.ssh.knownHosts."192.168.0.100".publicKey =
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINyqo9behqsziwu5TPBftihfrxVDmPoN1UYwD5UZIaMV";
+
   nix = {
+    distributedBuilds = true;
+    buildMachines = [
+      {
+        hostName = "192.168.0.100";
+        protocol = "ssh-ng";
+        sshUser = "nix-ssh";
+        sshKey = config.age.secrets.topc-builder.path;
+        system = "x86_64-linux";
+        maxJobs = 4;
+        supportedFeatures = [ "big-parallel" ];
+      }
+    ];
     settings = {
       substituters = [
         "https://mirror.yandex.ru/nixos?priority=30"

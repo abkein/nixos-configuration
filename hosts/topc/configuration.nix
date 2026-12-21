@@ -16,7 +16,18 @@
 
   time.timeZone = "Europe/Moscow";
 
+  services.openssh.settings.AllowUsers = [ "nix-ssh" ];
+
   nix = {
+    # Restricted to the Nix daemon over SSH. Trusted Nix access is root-equivalent.
+    sshServe = {
+      enable = true;
+      protocol = "ssh-ng";
+      trusted = true;
+      keys = [
+        "restrict ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIOxm3KZ1LBPgYe9CPGFYrm1ekUddHhOEvjLHenuuei9 jeta-nix-builder"
+      ];
+    };
     settings = {
       substituters = [
         "https://mirror.yandex.ru/nixos?priority=30"

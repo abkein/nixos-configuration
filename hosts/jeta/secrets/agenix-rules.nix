@@ -21,6 +21,7 @@ builtins.mapAttrs
     };
     "nix-netrc.age" = { };
     "store-sign.age" = { };
+    "topc-builder.age" = { };
     "dnscrypt-doh.jeta.age" = {
       publicKeys = [ home ];
       label = "dnscrypt-doh";
