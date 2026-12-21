@@ -1,3 +1,6 @@
+// This file is not included into configuration (is not managed by NixOS),
+// it is kept as a reference. Running Immich configuration may differ from
+// this file
 {
   "backup": {
     "database": {

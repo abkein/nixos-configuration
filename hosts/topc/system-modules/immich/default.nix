@@ -58,6 +58,7 @@ in
     accelerationDevices = null;
     environment = {
       CPU_CORES = "4";
+      DB_URL = lib.mkForce "postgresql:///immich?host=/run/postgresql&port=5432&user=immich";
     };
     machine-learning.environment = {
       # MIOpen does not use XDG_CACHE_HOME for its kernel cache or tuning database.
