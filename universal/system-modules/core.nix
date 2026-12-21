@@ -132,6 +132,7 @@
         sysstat
         fio
         sbctl
+        lm_sensors
 
         age
         git-agecrypt
