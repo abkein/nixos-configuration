@@ -24,4 +24,10 @@
       ))
     ];
   };
+
+  programs = {
+    btop.settings = {
+      cpu_sensor = "it8613/temp3";
+    };
+  };
 }
