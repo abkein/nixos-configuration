@@ -28,7 +28,6 @@
                   # for example use `echo -n "password" > /tmp/secret.key`
                   keyFile = "/root/ice/conf/secret.key";
                   # fallbackToPassword = true;
-                  allowDiscards = false;
                   keyFileTimeout = 5;
                 };
                 # additionalKeyFiles = [ "/root/ice/conf/additionalSecret.key" ];

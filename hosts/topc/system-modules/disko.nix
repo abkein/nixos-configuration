@@ -31,7 +31,6 @@
                   # for example use `echo -n "password" > /tmp/secret.key`
                   keyFile = "/topc:UUID=88E9-B330";
                   # fallbackToPassword = true;
-                  allowDiscards = false;
                   keyFileTimeout = 5;
                 };
                 content = {
