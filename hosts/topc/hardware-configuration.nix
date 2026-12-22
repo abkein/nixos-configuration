@@ -6,6 +6,8 @@
     ./hardware-modules
   ];
 
+  services.hardware.bolt.enable = true;
+
   boot = {
     loader = {
       systemd-boot = {
