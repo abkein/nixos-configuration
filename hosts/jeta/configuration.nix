@@ -209,7 +209,6 @@
       # cdrtools # mkisofs
 
       pinentry-all
-      usbutils
 
       evtest
       acpi

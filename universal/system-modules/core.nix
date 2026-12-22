@@ -133,6 +133,9 @@
         fio
         sbctl
         lm_sensors
+        usbutils
+        pciutils
+        smartmontools
 
         age
         git-agecrypt
