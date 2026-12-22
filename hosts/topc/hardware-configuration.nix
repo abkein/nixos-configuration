@@ -8,6 +8,11 @@
 
   services.hardware.bolt.enable = true;
 
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="pci", KERNEL=="0000:00:01.1", ATTR{power/control}="on"
+    ACTION=="add", SUBSYSTEM=="pci", KERNEL=="0000:00:01.2", ATTR{power/control}="on"
+  '';
+
   boot = {
     loader = {
       systemd-boot = {
