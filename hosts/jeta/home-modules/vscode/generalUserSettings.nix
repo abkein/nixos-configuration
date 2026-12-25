@@ -353,6 +353,7 @@ mylib.flattenAttrsDot' (
       mergeEditor = true;
       pullBeforeCheckout = true;
       confirmSync = false;
+      confirmForcePush = false;
     };
 
     scm = {
@@ -423,6 +424,9 @@ mylib.flattenAttrsDot' (
     # };
 
     sonarlint = {
+      disableTelemetry = true;
+      ideLabsEnabled = true;
+      "ls.javaHome" = "${pkgs.jdk}";
       "connectedMode.connections.sonarcloud" = [
         {
           organizationKey = "abkein";
@@ -430,35 +434,35 @@ mylib.flattenAttrsDot' (
           region = "EU";
         }
       ];
-      rules = mylib.flattenAttrsDot'.literal {
-        "cpp=S134" = {
-          "level" = "off";
-        };
-        "cpp=S125" = {
-          "level" = "off";
-        };
-        "python:S3776" = {
-          "level" = "off";
-        };
-        "python:S116" = {
-          "level" = "off";
-        };
-        "python:S108" = {
-          "level" = "off";
-        };
-        "python:S1192" = {
-          # String literals should not be duplicated
-          "level" = "off";
-        };
-        "python:S117" = {
-          # Local variable and function parameter names should comply with a naming convention
-          "level" = "off";
-        };
-        "python:S5843" = {
-          # Regular expressions should not be too complicated
-          "level" = "off";
-        };
-      };
+      # rules = mylib.flattenAttrsDot'.literal {
+      #   "cpp=S134" = {
+      #     "level" = "off";
+      #   };
+      #   "cpp=S125" = {
+      #     "level" = "off";
+      #   };
+      #   "python:S3776" = {
+      #     "level" = "off";
+      #   };
+      #   "python:S116" = {
+      #     "level" = "off";
+      #   };
+      #   "python:S108" = {
+      #     "level" = "off";
+      #   };
+      #   "python:S1192" = {
+      #     # String literals should not be duplicated
+      #     "level" = "off";
+      #   };
+      #   "python:S117" = {
+      #     # Local variable and function parameter names should comply with a naming convention
+      #     "level" = "off";
+      #   };
+      #   "python:S5843" = {
+      #     # Regular expressions should not be too complicated
+      #     "level" = "off";
+      #   };
+      # };
     };
 
     "[nix]" = mylib.flattenAttrsDot'.literal { "editor.tabSize" = 2; };

@@ -58,6 +58,7 @@ pkgs: {
     "ms-toolsai.vscode-jupyter-powertoys"
     "njpwerner.autodocstring"
     # "detachhead.basedpyright"
+    "sonarsource.sonarlint-vscode" # requires jre
   ];
 
   flutter = [
@@ -81,6 +82,7 @@ pkgs: {
     "cppchecksolutionsab.cppcheck-official"
     pkgs.vscode-extensions.vscode-clang-tidy
     # "cs128.cs128-clang-tidy"
+    "sonarsource.sonarlint-vscode" # requires jre
   ];
 
   # dev = [
@@ -101,10 +103,6 @@ pkgs: {
     "ms-vscode.remote-explorer"
     "ms-vscode.remote-repositories"
     "ms-vscode.remote-server"
-  ];
-
-  sonar = [
-    "sonarsource.sonarlint-vscode" # requires jre
   ];
 
   ts = [ "dbaeumer.vscode-eslint" ];
