@@ -74,4 +74,5 @@ final: prev:
   };
 
   mdref = final.callPackage ./mdref.nix { };
+  tolaria = final.callPackage ./tolaria.nix { };
 }

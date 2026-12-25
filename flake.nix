@@ -401,6 +401,7 @@
             crossrefapi
             lammps-logfile
             mdref
+            tolaria
             ;
           # my-mathematica = import ./pkgs/my-mathematica.nix { inherit pkgs; };
         }
