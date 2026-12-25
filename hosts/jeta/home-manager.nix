@@ -57,6 +57,22 @@ let
       '';
       inherit (codex) meta passthru;
     };
+  wrappedSonarQubeCLI =
+    let
+      sonar = pkgs.sonarqube-cli;
+    in
+    pkgs.symlinkJoin {
+      name = "sonar-${sonar.version}";
+      paths = [ sonar ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/sonar \
+          --set all_proxy "127.0.0.1:1080" \
+          --set SONAR_USER_HOME "${config.xdg.configHome}/sonar" \
+          --set SONARQUBE_CLI_ORG "abkein"
+      '';
+      inherit (sonar) meta;
+    };
 in
 {
   imports = [
@@ -211,6 +227,10 @@ in
 
       onlykey
       android-tools
+
+      sonar-scanner-cli
+      # sonarqube-cli
+      wrappedSonarQubeCLI
 
       (python3.withPackages (
         ps: with ps; [

@@ -35,7 +35,7 @@
     sessionVariables = {
       # "GLFW_IM_MODULE, ibus"
       # For apps to prevent spamming home directory with .trash
-      SONARLINT_USER_HOME = "${config.xdg.dataHome}/sonarlint";
+      SONAR_USER_HOME = "${config.xdg.configHome}/sonar";
       DOTNET_CLI_HOME = "${config.xdg.dataHome}/dotnet";
       CARGO_HOME = "${config.xdg.dataHome}/cargo";
       NPM_CONFIG_INIT_MODULE = "${config.xdg.configHome}/npm/config/npm-init.js";
