@@ -1,0 +1,4 @@
+external-sources=true
+enable=all
+disable=SC2250,SC2016
+shell=bash

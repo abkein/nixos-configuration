@@ -5,6 +5,8 @@
     # nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixpkgs.url = "github:NixOS/nixpkgs/cbad8f115b9871f0bf1b5fa494726099056702eb";
 
+    templates.url = "github:NixOS/templates";
+
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -377,6 +379,20 @@
                 }
               ];
           };
+      };
+      templates = inputs.templates.templates // {
+        common-conf = {
+          path = ./templates/common;
+          description = "Template with common tool configuration";
+        };
+        python-conf = {
+          path = ./templates/python;
+          description = "Python project template with tool configuration";
+        };
+        cpp-conf = {
+          path = ./templates/cpp;
+          description = "C++ project template with tool configuration";
+        };
       };
     }
     // (inputs.flake-utils.lib.eachDefaultSystem (

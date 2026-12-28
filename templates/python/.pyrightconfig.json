@@ -1,0 +1,11 @@
+{
+  "analyzeUnannotatedFunctions": true,
+  "disableBytesTypePromotions": true,
+  "enableReachabilityAnalysis": true,
+  "pythonPlatform": "Linux",
+  "strictDictionaryInference": true,
+  "strictListInference": true,
+  "strictParameterNoneValue": true,
+  "strictSetInference": true,
+  "typeCheckingMode": "standard"
+}
