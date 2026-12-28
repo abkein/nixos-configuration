@@ -2,7 +2,8 @@
   description = "My NixOS configuration with integrated home-manager";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/cbad8f115b9871f0bf1b5fa494726099056702eb";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
