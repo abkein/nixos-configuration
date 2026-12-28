@@ -5,14 +5,15 @@
       enable = true;
       executable = false;
       force = true;
+      target = "networkmanager-dmenu/config.ini";
       text = lib.generators.toINI { } {
         dmenu = {
-          dmenu_command = "fuzzel";
           # Note that dmenu_command can contain arguments as well like:
           # `dmenu_command = rofi -i -theme nmdm`
           # `dmenu_command = rofi -width 30 -i`
           # `dmenu_command = dmenu -i -l 25 -b -nb #909090 -nf #303030`
           # `dmenu_command = fuzzel`
+          dmenu_command = "${pkgs.fuzzel}/bin/fuzzel";
           active_chars = "==";
           # Use highlighting instead of active_chars (only applicable to Rofi / Wofi)
           highlight = true;
@@ -74,7 +75,6 @@
           rescan_delay = 2;
         };
       };
-      target = "networkmanager-dmenu/config.ini";
     };
   };
 }
