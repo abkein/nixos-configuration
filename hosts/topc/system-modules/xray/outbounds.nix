@@ -1,6 +1,6 @@
 { lib, ... }:
 let
-  confs = builtins.fromJSON (builtins.readFile ./xray.json);
+  confs = builtins.fromJSON (builtins.readFile ../../shadow/xray.json);
   outbounds_raw = lib.flatten (map (conf: conf.outbounds) confs);
   filtered_raw = lib.filter (outbound: (outbound.protocol == "vless")) outbounds_raw;
   fixed = map (
