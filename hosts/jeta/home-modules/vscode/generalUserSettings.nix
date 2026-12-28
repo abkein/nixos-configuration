@@ -255,6 +255,7 @@ mylib.flattenAttrsDot' (
         "*.in" = "lmps";
         ".clang-tidy" = "yaml";
         ".clang-format" = "yaml";
+        ".clangd" = "yaml";
       };
       # exclude = mylib.flattenAttrsDot'.literal {
       #   "**/.trunk/*actions/" = true;
