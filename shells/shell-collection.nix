@@ -28,9 +28,6 @@ rec {
       workspaceFileLoc = "${vscodeDir}/${repoName}.code-workspace";
       workspaceFolders = [ ];
 
-      envrcFile = "${root}/.envrc";
-      createEnvrc = true;
-
       lineLength = 120;
 
       shellArgs.env.BETTER_CODE_VSCODE_WORKSPACE_FILE = workspaceFileLoc;
@@ -39,16 +36,7 @@ rec {
         "mkdir -p '${vscodeDir}'"
         "cd '${root}'"
         "cat '${workspaceFile}' > '${workspaceFileLoc}'"
-      ]
-      ++ (lib.optionals createEnvrc [
-        ''
-          envrc_hash_should=$(sha256sum '${envrcFile}' | awk '{print $1}')
-          envrc_hash_is=$(echo 'use flake /home/kein/nixos-configuration#${repoName}' | sha256sum - | awk '{print $1}')
-          if [[ $envrc_hash_should != $envrc_hash_is ]]; then
-            echo 'use flake /home/kein/nixos-configuration#${repoName}' > '${envrcFile}'
-          fi
-        ''
-      ]);
+      ];
     }
   );
 
@@ -56,7 +44,6 @@ rec {
   # repoName,
   # cmakeSourceDirectory ? root,
   # cppcheckSuppressions ? "",
-  # clangTidyConfText ? "",
   mkCppShell = baseShell.extend (
     finalContext:
     with finalContext;
@@ -64,8 +51,6 @@ rec {
       cppcheckSupprPlain = shellPkgs.writeText "${repoName}-cppcheck_suppressions" (
         lib.concatStringsSep "\n" cppcheckSuppressions
       );
-      yamlformat = shellPkgs.formats.yaml { };
-      clangTidyConfFile = yamlformat.generate "${repoName}-clang-tidy" clangTidyConf;
       llvm = shellPkgs.llvmPackages_22;
     in
     {
@@ -76,63 +61,10 @@ rec {
       clang-tidy-bin = "${llvm.clang-tools}/bin/clang-tidy";
       cppcheckBuildDir = vscodeDir + "/.cppcheck";
       cppcheckSupprPlainLoc = vscodeDir + "/cppcheck_suppressions";
-      clangTidyConfLoc = root + "/.clang-tidy";
 
       cppcheckSuppressions = [ ];
       cmakeSourceDirectory = root;
       buildPath = root + "/build";
-      clangTidyConf = {
-        FormatStyle = "file";
-        InheritParentConfig = false;
-        HeaderFileExtensions = [
-          "h"
-          "hpp"
-          "hxx"
-        ];
-        ImplementationFileExtensions = [
-          "c"
-          "cpp"
-          "cxx"
-        ];
-        Checks = [
-          "-*"
-          "bugprone-*"
-          "concurrency-*"
-          "hicpp-*"
-          "modernize-*"
-          "performance-*"
-          "readability-*"
-          "llvm-*"
-          "misc-*"
-          "mpi-*"
-          "openmp-*"
-          "cppcoreguidelines-*"
-          "-readability-magic-numbers"
-          "-readability-function-cognitive-complexity"
-          "-readability-identifier-length"
-          "-readability-math-missing-parentheses"
-          "-readability-avoid-const-params-in-decls"
-          "-readability-isolate-declaration"
-          "-readability-use-concise-preprocessor-directives"
-          "-modernize-use-trailing-return-type"
-          "-modernize-return-braced-init-list"
-          "-hicpp-signed-bitwise"
-          # hicpp-member-init is an alias for enabled cppcoreguidelines-pro-type-member-init
-          # hicpp-special-member-functions is an alias for cppcoreguidelines-special-member-functions
-          "-llvm-header-guard"
-          "-llvm-prefer-static-over-anonymous-namespace"
-          "-bugprone-easily-swappable-parameters"
-          "-cppcoreguidelines-avoid-magic-numbers"
-          "-cppcoreguidelines-pro-bounds-pointer-arithmetic"
-          "-cppcoreguidelines-non-private-member-variables-in-classes"
-          "-cppcoreguidelines-pro-bounds-avoid-unchecked-container-access"
-          "-cppcoreguidelines-pro-bounds-constant-array-index"
-          "-cppcoreguidelines-avoid-do-while"
-          "-misc-non-private-member-variables-in-classes"
-          "-performance-avoid-endl"
-        ];
-        ExtraArgsBefore = [ "-std=${cpp-standard}" ];
-      };
 
       shellArgs = {
         packages =
@@ -144,7 +76,7 @@ rec {
             ninja
             pkg-config
 
-            flawfinder
+            # flawfinder
             cppcheck
             cpplint
           ]);
@@ -206,7 +138,6 @@ rec {
       shellHook = [
         "mkdir -p '${cppcheckBuildDir}'"
         "cat '${cppcheckSupprPlain}' > '${cppcheckSupprPlainLoc}'"
-        "cat '${clangTidyConfFile}' > '${clangTidyConfLoc}'"
       ];
     }
   );
@@ -271,15 +202,11 @@ rec {
     pythonBase = (
       finalContext:
       with finalContext;
-      let
-        ruffConfigFile = shellPkgs.writers.writeTOML "${repoName}-ruff.toml" ruffConfig;
-        mypyConfigFile = shellPkgs.writeText "${repoName}-mypy.ini" (lib.generators.toINI { } mypyConfig);
-        pyrightConfigFile = shellPkgs.writers.writeJSON "${repoName}-pyrightconfig.json" pyrightConfig;
-        # (lib.generators.toJSON { } pyrightConfig);
-        pythonVersion = shellPkgs.python3.version;
-        pythonVerisionMajorMinor = lib.substring 0 4 pythonVersion;
-        shortPyVersion = "py" + (lib.replaceString "." "" pythonVerisionMajorMinor);
-      in
+      # let
+      #   pythonVersion = shellPkgs.python3.version;
+      #   pythonVerisionMajorMinor = lib.substring 0 4 pythonVersion;
+      #   shortPyVersion = "py" + (lib.replaceString "." "" pythonVerisionMajorMinor);
+      # in
       {
         overlaidPythonPackages = root-overlaidPythonPackages;
         nixpkgs.overlays = [ (shell-tools.mkPythonOverlay overlaidPythonPackages) ];
@@ -291,99 +218,9 @@ rec {
         pythonClosure = shell-tools.mkPythonClosure shellPkgs pythonPackages;
         interpreterPath = "${pythonClosure}/bin/python";
 
-        pyCacheDir = vscodeDir + "/pycache";
-        pythonHistory = vscodeDir + "/python_history";
-        ignorePatterns = [
-          # "nix-wiring/"
-        ];
+        ignorePatterns = [ ];
 
         notifyWherePython = true;
-
-        mypyCacheDir = vscodeDir + "/mypy_cache";
-        dmypyStatusFileLoc = vscodeDir + "dmypy.status";
-        mypyConfigFileLoc = root + "/.mypy.ini";
-        mypyConfig = {
-          mypy = {
-            exclude_gitignore = true;
-            ignore_missing_imports = false;
-            follow_imports = "normal";
-            python_executable = interpreterPath;
-            python_version = pythonVerisionMajorMinor;
-            platform = "linux";
-            implicit_optional = false;
-            warn_redundant_casts = false;
-            warn_unused_ignores = true;
-            warn_no_return = true;
-            warn_return_any = true;
-            warn_unreachable = true;
-            allow_untyped_globals = false;
-            allow_redefinition = false;
-            allow_redefinition_old = false;
-            local_partial_types = true;
-            extra_checks = true;
-            implicit_reexport = false;
-            strict_equality = true;
-            strict_equality_for_none = true;
-            strict_bytes = true;
-            strict = true;
-            incremental = true;
-            cache_dir = mypyCacheDir;
-            sqlite_cache = true;
-            cache_fine_grained = true;
-            native_parser = true;
-          };
-        };
-
-        ruffCacheDir = vscodeDir + "/ruff_cache";
-        ruffConfigFileLoc = root + "/.ruff.toml";
-        ruffConfig = {
-          cache-dir = ruffCacheDir;
-          target-version = shortPyVersion;
-          line-length = lineLength;
-          indent-width = 4;
-          analyze = {
-            detect-string-imports = true;
-          };
-          format = {
-            quote-style = "double";
-            indent-style = "space";
-            line-ending = "lf";
-            nested-string-quote-style = "alternating";
-            docstring-code-format = true;
-            skip-magic-trailing-comma = false;
-          };
-          # extend-exclude = ["*.md"];
-          lint = {
-            select = [
-              "E"
-              "F"
-              "UP"
-              "B"
-              "SIM"
-              "I"
-            ];
-            ignore = [
-              "E402"
-              "SIM102"
-              "SIM118"
-            ];
-          };
-        };
-
-        pyright_mode = "strict";
-        pyrightConfigFileLoc = root + "/pyrightconfig.json";
-        pyrightConfig = {
-          pythonVersion = pythonVerisionMajorMinor;
-          pythonPlatform = "Linux";
-          analyzeUnannotatedFunctions = true;
-          strictListInference = true;
-          strictDictionaryInference = true;
-          strictSetInference = true;
-          strictParameterNoneValue = true;
-          disableBytesTypePromotions = true;
-          typeCheckingMode = pyright_mode;
-          enableReachabilityAnalysis = true;
-        };
 
         vscodeSettings = {
           # "python.languageServer" = "Pylance";
@@ -410,16 +247,15 @@ rec {
           # "mypy-type-checker.preferDaemon" = false;
           # "mypy-type-checker.daemonStatusFile" = dmypyStatusFileLoc;
 
-          "basedpyright.importStrategy" = "fromEnvironment";
-          "basedpyright.analysis.inlayHints.callArgumentNamesMatching" = true;
-          "basedpyright.analysis.diagnosticMode" = "workspace";
-          "basedpyright.analysis.configFilePath" = pyrightConfigFileLoc;
+          # "basedpyright.importStrategy" = "fromEnvironment";
+          # "basedpyright.analysis.inlayHints.callArgumentNamesMatching" = true;
+          # "basedpyright.analysis.diagnosticMode" = "workspace";
 
           "ruff.importStrategy" = "fromEnvironment";
           "ruff.interpreter" = [ interpreterPath ];
           "ruff.lineLength" = lineLength;
           "ruff.path" = [ "${pythonClosure}/bin/ruff" ];
-          "ruff.configuration" = ruffConfigFileLoc;
+          # "ruff.configuration" = ruffConfigFileLoc;
           "ruff.configurationPreference" = "filesystemFirst";
         };
 
@@ -430,19 +266,17 @@ rec {
             # shellPkgs.basedpyright
           ];
           env = {
-            PYTHONPYCACHEPREFIX = pyCacheDir;
-            PYTHON_HISTORY = pythonHistory;
-            MYPY_CACHE_DIR = mypyCacheDir;
-            # MYPY_NUM_WORKERS same as `num_workers`, but takes precedence
+            PYTHONPYCACHEPREFIX = "\${PYTHONPYCACHEPREFIX:-$XDG_CACHE_HOME/python}/${repoName}";
+            PYTHON_HISTORY = "\${PYTHON_HISTORY:-$XDG_STATE_HOME/python_history}";
+            # MYPYPATH
+            MYPY_CACHE_DIR = "\${MYPY_CACHE_DIR:-$XDG_CACHE_HOME/mypy}/${repoName}";
+            MYPY_NUM_WORKERS = "\${MYPY_NUM_WORKERS:-auto}"; # same as `num_workers`, but takes precedence
+            RUFF_CACHE_DIR = "\${RUFF_CACHE_DIR:-$XDG_CACHE_HOME/ruff}/${repoName}";
+            # RUFF_OUTPUT_FORMAT = "json";
           };
         };
 
         shellHook = [
-          "mkdir -p ${mypyCacheDir}"
-          "mkdir -p ${ruffCacheDir}"
-          "cat ${ruffConfigFile} > ${ruffConfigFileLoc}"
-          "cat ${mypyConfigFile} > ${mypyConfigFileLoc}"
-          "cat ${pyrightConfigFile} > ${pyrightConfigFileLoc}"
           ''
             echo '-----------------------'
             echo 'Python is available at:'
@@ -456,21 +290,14 @@ rec {
       }
     );
     pythonInteractive = (
-      finalContext: with finalContext; {
+      finalContext: {
         pythonPackages = [ pythonPackageSets.interactive ];
 
-        iPythonDir = vscodeDir + "/ipython";
-        jupyterConfigDir = vscodeDir + "/jupyter";
-
         shellArgs.env = {
-          IPYTHONDIR = iPythonDir;
-          JUPYTER_CONFIG_DIR = jupyterConfigDir;
+          IPYTHONDIR = "\${IPYTHONDIR:-$XDG_CONFIG_HOME/ipython}";
+          JUPYTER_CONFIG_DIR = "\${JUPYTER_CONFIG_DIR:-$XDG_CONFIG_HOME/jupyter}";
+          JUPYTER_RUNTIME_DIR = "\${JUPYTER_RUNTIME_DIR:-$XDG_RUNTIME_DIR/jupyter}";
         };
-
-        shellHook = [
-          "mkdir -p ${iPythonDir}"
-          "mkdir -p ${jupyterConfigDir}"
-        ];
       }
     );
   };
